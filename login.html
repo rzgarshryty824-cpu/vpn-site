@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود | کانفیگ‌های رایگان</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">🔐</div>
+    <h1>ورود به سایت</h1>
+    <p class="auth-sub">برای دیدن کانفیگ‌ها وارد شو</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label>ایمیل</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label>رمز عبور</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-auth" id="loginBtn">ورود</button>
+    </form>
+
+    <p class="auth-hint">حساب نداری؟ از ادمین بخواه برات بسازه.</p>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="login.js"></script>
+</body>
+</html>

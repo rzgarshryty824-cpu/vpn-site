@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">⚙️</div>
+        <div><h1>پنل مدیریت</h1><p>مدیریت کامل سایت</p></div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn">🌙</button>
+        <a class="icon-btn" href="index.html" title="بازگشت">↩️</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="dashboard">📊 داشبورد</button>
+      <button class="tab" data-tab="configs">📡 کانفیگ‌ها</button>
+      <button class="tab" data-tab="files">📦 فایل‌ها</button>
+      <button class="tab" data-tab="users">👥 کاربران</button>
+      <button class="tab" data-tab="tickets">💬 تیکت‌ها</button>
+      <button class="tab" data-tab="announce">📢 اطلاعیه</button>
+      <button class="tab" data-tab="subs">📱 سابسکریپشن</button>
+    </div>
+
+    <!-- داشبورد -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="stats" id="dashStats"></div>
+    </section>
+
+    <!-- کانفیگ‌ها -->
+    <section id="tab-configs" class="tab-content">
+      <div class="panel" style="margin-bottom:20px">
+        <h3 style="margin-bottom:12px">➕ افزودن کانفیگ جدید</h3>
+        <form id="configForm">
+          <div class="field"><label>نام سرور</label><input type="text" id="cfgName" required></div>
+          <div class="field"><label>نوع</label>
+            <select id="cfgType" required>
+              <option value="v2ray">V2Ray</option>
+              <option value="npv">Npv Tunnel</option>
+              <option value="other">سایر</option>
+            </select>
+          </div>
+          <div class="field"><label>دسته‌بندی</label><input type="text" id="cfgCategory" placeholder="عمومی"></div>
+          <div class="field"><label>متن کانفیگ</label><textarea id="cfgConfig" rows="3" required></textarea></div>
+          <div class="field"><label>تاریخ انقضا (اختیاری)</label><input type="date" id="cfgExpires"></div>
+          <div class="field checkbox-field"><label><input type="checkbox" id="cfgActive" checked> فعال</label></div>
+          <button type="submit" class="btn-auth">افزودن کانفیگ</button>
+        </form>
+      </div>
+      <div id="adminConfigs" class="grid"></div>
+    </section>
+
+    <!-- فایل‌ها -->
+    <section id="tab-files" class="tab-content">
+      <div class="panel" style="margin-bottom:20px">
+        <h3 style="margin-bottom:12px">📤 آپلود فایل جدید</h3>
+        <form id="fileForm">
+          <div class="field"><label>عنوان فایل</label><input type="text" id="fileTitle" required></div>
+          <div class="field"><label>توضیح (اختیاری)</label><textarea id="fileDesc" rows="2"></textarea></div>
+          <div class="field"><label>دسته‌بندی</label><input type="text" id="fileCategory" placeholder="عمومی"></div>
+          <div class="field"><label>فایل</label><input type="file" id="fileInput" required></div>
+          <button type="submit" class="btn-auth" id="uploadBtn">آپلود فایل</button>
+        </form>
+      </div>
+      <div id="adminFiles" class="grid"></div>
+    </section>
+
+    <!-- کاربران -->
+    <section id="tab-users" class="tab-content">
+      <div class="panel" style="margin-bottom:20px">
+        <h3 style="margin-bottom:12px">➕ ساخت کاربر جدید</h3>
+        <form id="userForm">
+          <div class="field"><label>ایمیل</label><input type="email" id="newUserEmail" required></div>
+          <div class="field"><label>رمز عبور</label><input type="password" id="newUserPass" required minlength="6"></div>
+          <button type="submit" class="btn-auth">ساخت کاربر</button>
+        </form>
+      </div>
+      <div id="usersList" class="grid"></div>
+    </section>
+
+    <!-- تیکت‌ها -->
+    <section id="tab-tickets" class="tab-content">
+      <div id="ticketsList" class="grid"></div>
+    </section>
+
+    <!-- اطلاعیه -->
+    <section id="tab-announce" class="tab-content">
+      <div class="panel" style="margin-bottom:20px">
+        <h3 style="margin-bottom:12px">📢 اطلاعیه جدید</h3>
+        <form id="announceForm">
+          <div class="field"><label>متن اطلاعیه</label><textarea id="announceMsg" rows="2" required></textarea></div>
+          <button type="submit" class="btn-auth">ذخیره اطلاعیه</button>
+        </form>
+      </div>
+      <div id="announceList" class="grid"></div>
+    </section>
+
+    <!-- سابسکریپشن -->
+    <section id="tab-subs" class="tab-content">
+      <div class="panel" style="margin-bottom:20px">
+        <h3 style="margin-bottom:12px">📱 افزودن لینک سابسکریپشن</h3>
+        <form id="subForm">
+          <div class="field"><label>نام</label><input type="text" id="subName" required></div>
+          <div class="field"><label>لینک</label><input type="url" id="subUrl" required></div>
+          <button type="submit" class="btn-auth">افزودن</button>
+        </form>
+      </div>
+      <div id="subsList" class="grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

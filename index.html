@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کانفیگ‌های رایگان</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon"><img src="shab.png" class="shab"></div>
+        <div>
+          <h1>شبدر vpn</h1>
+          <p>V2Ray • Npv Tunnel</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" title="تم">🌙</button>
+        <span id="userEmail" class="user-email"></span>
+        <a id="adminLink" class="icon-btn" href="admin.html" style="display:none" title="پنل ادمین">⚙️</a>
+        <button id="logoutBtn" class="icon-btn" title="خروج">🚪</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="announcement" class="announcement" style="display:none"></div>
+
+    <section class="stats">
+      <div class="stat-card"><span class="stat-value" id="statTotal">0</span><span class="stat-label">کل کانفیگ‌ها</span></div>
+      <div class="stat-card active"><span class="stat-value" id="statActive">0</span><span class="stat-label">فعال</span></div>
+      <div class="stat-card inactive"><span class="stat-value" id="statInactive">0</span><span class="stat-label">غیرفعال</span></div>
+      <div class="stat-card"><span class="stat-value" id="statCopies">0</span><span class="stat-label">کپی‌ها</span></div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="configs">📡 کانفیگ‌ها</button>
+      <button class="tab" data-tab="files">📦 فایل‌ها (NPV)</button>
+      <button class="tab" data-tab="sub">📱 سابسکریپشن</button>
+    </div>
+
+    <!-- بخش کانفیگ‌ها -->
+    <section id="tab-configs" class="tab-content active">
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="text" id="search" placeholder="جستجو در نام یا کانفیگ...">
+        </div>
+        <select id="sort" class="sort-select">
+          <option value="newest">جدیدترین</option>
+          <option value="oldest">قدیمی‌ترین</option>
+          <option value="name">نام (الفبا)</option>
+          <option value="popular">محبوب‌ترین</option>
+        </select>
+        <div class="chips" id="filterChips">
+          <button class="chip active" data-filter="all">همه</button>
+          <button class="chip" data-filter="v2ray">V2Ray</button>
+          <button class="chip" data-filter="npv">Npv Tunnel</button>
+          <button class="chip" data-filter="other">سایر</button>
+        </div>
+      </div>
+      <div id="configs" class="grid"></div>
+      <div id="emptyConfigs" class="empty" style="display:none">
+        <div class="empty-icon">🔍</div><p>کانفیگی یافت نشد</p>
+      </div>
+    </section>
+
+    <!-- بخش فایل‌ها -->
+    <section id="tab-files" class="tab-content">
+      <div id="files" class="grid"></div>
+      <div id="emptyFiles" class="empty" style="display:none">
+        <div class="empty-icon">📦</div><p>فایلی موجود نیست</p>
+      </div>
+    </section>
+
+    <!-- سابسکریپشن -->
+    <section id="tab-sub" class="tab-content">
+      <div class="panel" style="text-align:center">
+        <h3 style="margin-bottom:14px">📱 لینک سابسکریپشن (V2RayNG)</h3>
+        <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:14px">
+          این لینک را در اپلیکیشن V2RayNG به عنوان Subscription وارد کن تا همه کانفیگ‌های فعال خودکار اضافه بشن.
+        </p>
+        <div id="subLinks" class="grid" style="grid-template-columns:1fr"></div>
+      </div>
+    </section>
+
+    <!-- تیکت به ادمین -->
+    <section class="panel" style="margin-top:20px">
+      <h3 style="margin-bottom:12px">💬 پیام به ادمین</h3>
+      <form id="ticketForm">
+        <div class="field"><label>موضوع</label><input type="text" id="ticketSubject" required></div>
+        <div class="field"><label>پیام</label><textarea id="ticketMessage" rows="3" required></textarea></div>
+        <button type="submit" class="btn-auth">ارسال پیام</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><p>ساخته شده با ❤️ | <span id="year"></span></p></footer>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Modal QR -->
+  <div id="qrModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="qrClose">✕</button>
+      <h3 id="qrTitle">QR Code</h3>
+      <div id="qrCode" class="qr-box"></div>
+      <p class="qr-hint">با اپلیکیشن موبایل اسکن کن</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
